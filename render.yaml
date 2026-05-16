@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: vybd-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    disk:
+      name: vybd-db
+      mountPath: /data
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DB_PATH
+        value: /data/vybd.db
